@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arc Modern
 
-## Getting Started
+A modern Arc Network dashboard prototype built with Next.js for a cleaner programmable money experience.
 
-First, run the development server:
+## Overview
+
+Arc Modern is an interactive MVP focused on presenting Arc-style crypto UX in a way that feels cleaner, faster, and easier to understand.
+
+Instead of a plain landing page, this prototype already includes live client-side interactions for the main product flows:
+
+- wallet connection entry point
+- bridge panel
+- swap panel
+- send payment panel
+- unified balance view
+- responsive dark glassmorphism dashboard UI
+
+The goal of this project is to move toward a production-ready Arc app experience, starting from a polished frontend and progressively wiring real onchain actions.
+
+## Current Features
+
+### Interactive dashboard
+- Clickable action cards for:
+  - Bridge USDC
+  - Swap assets
+  - Send payments
+  - Unified balance
+- Dynamic content panel that changes based on selected flow
+- Action-specific CTA buttons
+
+### Wallet UX
+- Basic injected wallet connect flow
+- Designed for MetaMask or similar EVM wallet extensions
+- Toast notifications for connect success or failure
+
+### Transaction input layer
+- Source chain selector
+- Destination chain selector
+- Amount input
+- Recipient / target input
+
+### Product positioning
+- Arc Testnet presentation
+- USDC-as-gas framing
+- Unified balance concept
+- Fast finality and agent-ready product messaging
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Lucide React
+- Sonner
+
+## Why this project exists
+
+Most crypto dashboards are functional but ugly, overloaded, or confusing.
+
+Arc Modern explores a better direction:
+
+- cleaner visual hierarchy
+- clearer action flows
+- better programmable money storytelling
+- easier user onboarding
+- a frontend foundation that can later connect to real Arc infrastructure
+
+## Project Status
+
+Current state:
+
+- production build working
+- deployed locally on VPS for live preview
+- public temporary tunnel preview used for testing
+- UI is interactive
+- real onchain bridge / swap / send execution is not fully wired yet
+
+So right now this is best described as:
+
+**an interactive product MVP, not a fully complete production dApp yet**
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run dev mode:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Production Run
 
-## Learn More
+Build the app:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Start production server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start -- --hostname 0.0.0.0 --port 3020
+```
 
-## Deploy on Vercel
+## Next Steps
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Planned upgrades:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- proper wallet connection layer
+- Arc network configuration
+- live balance reads
+- real bridge flow integration
+- real swap flow integration
+- real send transaction flow
+- better mobile UX polish
+- deployment to a stable public URL
+
+## Repository Structure
+
+```bash
+src/app/page.tsx       # main interactive Arc dashboard page
+src/app/layout.tsx     # app shell and toaster setup
+src/app/globals.css    # global styling
+public/                # static assets
+```
+
+## Notes
+
+This repo was built as a fast-moving prototype with strong AI-assisted iteration for UI building, testing, and workflow speed.
+
+If you want to turn this into a full product, the next milestone is connecting these flows to live Arc-compatible infrastructure.
